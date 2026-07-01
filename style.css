@@ -1,0 +1,385 @@
+/* การตั้งค่าพื้นฐานของสีและฟอนต์สำหรับเด็กๆ */
+:root {
+    --primary-color: #4CAF50;
+    --primary-hover: #45a049;
+    --primary-active: #3e8e41;
+    --bg-gradient: linear-gradient(135deg, #fef9e7 0%, #ebf5fb 100%);
+    --card-bg: #ffffff;
+    --text-color: #2c3e50;
+    --text-muted: #7f8c8d;
+    --danger-color: #e74c3c;
+    --danger-bg: #fadbd8;
+    --border-radius-lg: 24px;
+    --border-radius-md: 16px;
+    --box-shadow: 0 10px 25px rgba(188, 204, 220, 0.4);
+    --font-family: 'Fredoka', 'Itim', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background: var(--bg-gradient);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* คอนเทนเนอร์หลักของหน้าจอ */
+.game-container {
+    background: var(--card-bg);
+    width: 100%;
+    max-width: 680px;
+    padding: 30px;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--box-shadow);
+    border: 4px solid #e8f4fd;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    animation: bounceIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* หัวข้อของหน้าจอ */
+.game-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.game-title {
+    font-size: 2.2rem;
+    color: #2980b9;
+    text-shadow: 1px 1px 0px #fff, 2px 2px 0px rgba(41, 128, 185, 0.1);
+}
+
+.game-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+}
+
+/* ส่วนแสดงวิดีโอและกรอบภาพ */
+.game-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+.video-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.screen-frame {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 4 / 3;
+    background-color: #2c3e50;
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    border: 8px solid #bdc3c7;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.6), 0 8px 16px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none; /* เริ่มต้นซ่อนวิดีโอไว้ก่อนจนกว่าจะเปิดกล้อง */
+    transform: scaleX(-1); /* สลับซ้ายขวาเพื่อให้เหมือนกระจกเงา (Mirror) */
+}
+
+/* หน้าจอตอนที่ยังไม่เปิดกล้อง */
+.placeholder-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #34495e;
+    color: #ecf0f1;
+    padding: 20px;
+    gap: 15px;
+    transition: opacity 0.3s ease;
+}
+
+.placeholder-emoji {
+    font-size: 4rem;
+    animation: pulse 2s infinite ease-in-out;
+}
+
+.placeholder-text {
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+/* ปุ่มใหญ่ๆ สไตล์ของเด็กๆ เล่นง่าย */
+.btn-start {
+    font-family: var(--font-family);
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+    background-color: var(--primary-color);
+    padding: 16px 40px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 0px #388e3c, 0 15px 20px rgba(76, 175, 80, 0.3);
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    outline: none;
+}
+
+.btn-start:hover {
+    transform: translateY(-2px);
+    background-color: var(--primary-hover);
+    box-shadow: 0 10px 0px #388e3c, 0 18px 25px rgba(76, 175, 80, 0.4);
+}
+
+.btn-start:active {
+    transform: translateY(6px);
+    box-shadow: 0 2px 0px #388e3c, 0 8px 10px rgba(76, 175, 80, 0.4);
+}
+
+.btn-icon {
+    font-size: 1.6rem;
+}
+
+/* กล่องแจ้งเตือน Error */
+.error-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: var(--danger-bg);
+    border: 3px dashed var(--danger-color);
+    border-radius: var(--border-radius-md);
+    padding: 15px 20px;
+    width: 100%;
+    max-width: 480px;
+    text-align: left;
+    margin-top: 10px;
+    animation: shake 0.5s ease-in-out;
+}
+
+.error-emoji {
+    font-size: 2.2rem;
+}
+
+.error-title {
+    font-size: 1.1rem;
+    color: var(--danger-color);
+    font-weight: bold;
+    margin-bottom: 3px;
+}
+
+.error-text {
+    font-size: 1rem;
+    color: #7b241c;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ส่วนปรับแต่งของตัวเลือกกล้อง */
+.camera-select-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 480px;
+    background-color: #f0f7fc;
+    border: 2px solid #d4e6f1;
+    border-radius: var(--border-radius-md);
+    padding: 12px 18px;
+    margin: 5px 0;
+    transition: all 0.3s ease;
+}
+
+.camera-select-label {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #2980b9;
+}
+
+.camera-select {
+    font-family: var(--font-family);
+    font-size: 1.05rem;
+    color: var(--text-color);
+    padding: 8px 12px;
+    border: 2px solid #bdc3c7;
+    border-radius: 12px;
+    background-color: white;
+    width: 100%;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.camera-select:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 8px rgba(52, 152, 219, 0.4);
+}
+
+/* ตั้งค่า Canvas สำหรับวาดข้อต่อโครงสร้างมือ */
+#hand-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    transform: scaleX(-1); /* สลับซ้ายขวาให้ตรงกับวิดีโอ */
+    display: none;
+    z-index: 5;
+}
+
+/* กล่องควบคุมโหมดมือวิเศษ */
+.hand-tracking-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 480px;
+    background-color: #fcf3cf;
+    border: 2px solid #f9e79f;
+    border-radius: var(--border-radius-md);
+    padding: 12px 20px;
+    margin: 5px 0;
+    transition: all 0.3s ease;
+}
+
+.toggle-text {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #b7950b;
+}
+
+/* สวิตช์ปิด/เปิด (Toggle Switch) */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 56px;
+    height: 30px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #bdc3c7;
+    transition: .3s;
+    border-radius: 30px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 24px;
+    width: 24px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .3s;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.toggle-switch input:checked + .toggle-slider {
+    background-color: #2ecc71;
+}
+
+.toggle-switch input:checked + .toggle-slider:before {
+    transform: translateX(26px);
+}
+
+/* ส่วนท้ายเว็บ */
+.game-footer {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    border-top: 2px dashed #f2f4f4;
+    padding-top: 15px;
+}
+
+/* แอนิเมชันสำหรับความน่ารัก */
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        opacity: 0.9;
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+/* รองรับหน้าจอมือถือ */
+@media (max-width: 480px) {
+    .game-container {
+        padding: 20px 15px;
+    }
+    .game-title {
+        font-size: 1.8rem;
+    }
+    .btn-start {
+        font-size: 1.3rem;
+        padding: 12px 30px;
+    }
+}

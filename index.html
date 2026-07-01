@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>กล้องวิเศษของฉัน (My Magic Camera)</title>
+    <!-- ใช้ฟอนต์ Fredoka และ Itim เพื่อความน่ารัก เหมาะสำหรับเด็กประถม -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Itim&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+    <!-- ป้องกันข้อผิดพลาด 404 ของ favicon.ico ในเบราว์เซอร์ -->
+    <link rel="icon" href="data:,">
+    
+    <!-- MediaPipe Libraries สำหรับระบบตรวจจับและวาดโครงมือ -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1 class="game-title">✨ กล้องวิเศษของฉัน ✨</h1>
+            <p class="game-subtitle">มาสนุกกับการเปิดกล้องเว็บแคมกันเถอะ!</p>
+        </header>
+
+        <main class="game-body">
+            <div class="video-wrapper">
+                <!-- กรอบหน้าจอวิดีโอ -->
+                <div class="screen-frame">
+                    <video id="webcam" autoplay playsinline muted></video>
+                    <!-- แคนวาสสำหรับวาดลายนิ้วมือและข้อต่อโครงสร้างมือ -->
+                    <canvas id="hand-canvas"></canvas>
+                    <div id="placeholder-screen" class="placeholder-screen">
+                        <span class="placeholder-emoji">📷</span>
+                        <p class="placeholder-text">กดปุ่มสีเขียวด้านล่างเพื่อเปิดกล้องเลย!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- กล่องเลือกกล้อง (สำหรับสลับกล้อง) -->
+            <div id="camera-select-container" class="camera-select-container hidden">
+                <label for="camera-select" class="camera-select-label">เลือกกล้องวิเศษ: </label>
+                <select id="camera-select" class="camera-select"></select>
+            </div>
+
+            <!-- สวิตช์เปิด/ปิด โหมดมือวิเศษ (ซ่อนไว้เริ่มต้น) -->
+            <div id="hand-tracking-container" class="hand-tracking-container hidden">
+                <span class="toggle-text">✨ โหมดมือวิเศษ (ตรวจจับมือ)</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="toggle-hand-tracking" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <!-- ปุ่มเปิดกล้องขนาดใหญ่ เหมาะกับเด็กๆ -->
+            <button id="btn-start" class="btn-start">
+                <span class="btn-icon">🟢</span> เปิดกล้องวิเศษ
+            </button>
+
+            <!-- กล่องแสดง Error Message -->
+            <div id="error-message" class="error-card hidden">
+                <span class="error-emoji">⚠️</span>
+                <div class="error-text-container">
+                    <h3 class="error-title">เกิดข้อผิดพลาดขึ้น!</h3>
+                    <p id="error-text" class="error-text">กรุณาอนุญาตให้เข้าถึงกล้องถ่ายภาพด้วยนะจ๊ะ</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="game-footer">
+            <p>สร้างด้วย ❤️ สำหรับเด็กๆ ทุกคน</p>
+        </footer>
+    </div>
+
+    <script src="script.js?v=2"></script>
+</body>
+</html>
